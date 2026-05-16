@@ -1,0 +1,41 @@
+---
+
+- name: Déploiement du bashrc de maxime 
+  hosts: bashrc
+  become: yes
+
+  tasks:
+    - name: Copie du bashrc 
+      copy:
+        src: ../../modules/.bashrc
+        dest: /home/maxime/.bashrc
+        owner: "{{ ansible_user_id }}"
+        group: "{{ ansible_user_id }}"
+        mode: '775'
+
+    - name: Créer le dossier des scripts
+      file:
+        path: /opt/divers
+        state: directory
+        mode: '0755'
+        owner: "{{ ansible_user_id }}"
+        group: "{{ ansible_user_id }}"    
+
+    - name: Copie du script dépendant de bashrc
+      
+      copy:
+        src: /opt/divers/start_konsole.sh
+        dest: /opt/divers/start_konsole.sh
+        owner: maxime
+        group: maxime
+        mode: '755'
+
+    - name: Installation de sl
+      apt:
+        name: sl
+        state: present
+    - name: Installation de btop    
+      apt:
+        name: btop
+        state: present 
+

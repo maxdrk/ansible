@@ -1,0 +1,11 @@
+---
+
+- name: Lancement de la configuration Database
+  import_playbook: setup_db.yml
+
+- name: Lancement de la configuration nftables
+  import_playbook: deploy_firewall.yml  
+
+- name: Préparation du bashrc de maxime
+  import_playbook: deploy_bashrc.yml
+  
